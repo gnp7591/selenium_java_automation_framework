@@ -1,0 +1,143 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE suite SYSTEM "http://testng.org/testng-1.0.dtd">
+
+<!--
+  TestNG Suite for ReqRes API Testing
+
+  Description:
+  - Independent ReqRes API automation test suite
+  - Tests both basic CRUD operations and advanced Pojo deserialization
+  - Includes login authentication, user management, and pagination tests
+  - Full Allure reporting integration
+
+  Execution Options:
+  - Local: mvn clean test -DsuiteXmlFile=testng-reqres-api.xml
+  - Parallel (2 threads): Add <suite parallel="tests" thread-count="2"/>
+
+  Test Classes:
+  1. ReqResAPITests (13 test methods)
+     - GET all users with pagination
+     - GET single user by ID
+     - GET with query parameters
+     - GET non-existent user (negative test)
+     - POST create user
+     - PUT update user
+     - PATCH partial update
+     - DELETE user
+     - Response time performance check
+     - Response header validation
+     - Array size validation
+
+  2. ReqResAdvancedTests (11 test methods)
+     - Login success scenario
+     - Login missing email (negative test)
+     - Login missing password (negative test)
+     - Get user and deserialize to Pojo
+     - Get all users with Pojo deserialization
+     - Find user by ID in list
+     - Find users by email in list
+     - Create user with Pojo
+     - Update user with Pojo
+     - Pagination utilities
+
+  Total: 24 test methods
+  Estimated Execution Time: 20-30 seconds
+
+  Base Class: ApiBaseReqRes
+  - REST Assured 5.4.0
+  - Jackson JSON deserialization
+  - Request/Response logging
+  - Allure step annotations
+
+  @author QA Team
+  @version 1.0
+  @date 2026-07-18
+-->
+
+<suite name="ReqRes API Test Suite" verbose="2">
+
+    <!-- Listeners for Allure report generation -->
+    <listeners>
+        <listener class-name="io.qameta.allure.testng.AllureTestNg"/>
+        <listener class-name="Base.AllureReportListener"/>
+    </listeners>
+
+    <!-- Test Configuration -->
+    <test name="ReqRes API - Basic Operations" preserve-order="true">
+        <description>
+            Tests for basic CRUD operations on ReqRes public API
+            - User listing with pagination
+            - Single user retrieval
+            - User creation
+            - User updates (PUT/PATCH)
+            - User deletion
+            - Response validation (status, headers, timing)
+        </description>
+        <classes>
+            <class name="apiTests.tests.ReqResAPITests">
+                <methods>
+                    <!-- GET Operations -->
+                    <include name="testGetAllUsers"/>
+                    <include name="testGetUsersWithPagination"/>
+                    <include name="testGetUserById"/>
+                    <include name="testGetNonExistentUser"/>
+
+                    <!-- POST Operations -->
+                    <include name="testCreateUser"/>
+                    <include name="testCreateUserMinimalData"/>
+                    <include name="testCreateUserRawJson"/>
+
+                    <!-- PUT/PATCH Operations -->
+                    <include name="testUpdateUserWithPut"/>
+                    <include name="testUpdateUserWithPatch"/>
+
+                    <!-- DELETE Operations -->
+                    <include name="testDeleteUser"/>
+
+                    <!-- Validation Tests -->
+                    <include name="testResponseTimePerformance"/>
+                    <include name="testResponseHeaders"/>
+                    <include name="testUserListArraySize"/>
+                </methods>
+            </class>
+        </classes>
+    </test>
+
+    <test name="ReqRes API - Advanced (Pojo Deserialization)" preserve-order="true">
+        <description>
+            Advanced tests using strongly-typed Pojo objects and complex scenarios
+            - Authentication (login) tests
+            - Pojo object deserialization
+            - Utility method validation (find by ID, find by email)
+            - Pagination helper methods
+        </description>
+        <classes>
+            <class name="apiTests.tests.ReqResAdvancedTests">
+                <methods>
+                    <!-- Login/Authentication -->
+                    <include name="testLoginSuccessful"/>
+                    <include name="testLoginMissingEmail"/>
+                    <include name="testLoginMissingPassword"/>
+
+                    <!-- Pojo Deserialization -->
+                    <include name="testGetUserAsObject"/>
+                    <include name="testGetAllUsersAsObject"/>
+
+                    <!-- Pojo Utility Methods -->
+                    <include name="testFindUserByIdInList"/>
+                    <include name="testFindUsersByEmailInList"/>
+
+                    <!-- Pojo with CRUD Operations -->
+                    <include name="testCreateUserWithPojo"/>
+                    <include name="testCreateUserWithBuilder"/>
+                    <include name="testUpdateUserWithPojo"/>
+
+                    <!-- Pagination Utilities -->
+                    <include name="testPaginationUtilities"/>
+                </methods>
+            </class>
+        </classes>
+    </test>
+
+</suite>
+

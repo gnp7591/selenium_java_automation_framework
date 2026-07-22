@@ -1,6 +1,12 @@
 # TestNG Suite Runner - PowerShell Script
 # This script makes it easier to run different test suites in Windows PowerShell
 
+$ProjectJdk = "$env:USERPROFILE\.jdks\openjdk-26.0.1"
+if (Test-Path "$ProjectJdk\bin\java.exe") {
+    $env:JAVA_HOME = $ProjectJdk
+    $env:Path = "$ProjectJdk\bin;$env:Path"
+}
+
 function Show-Menu {
     Clear-Host
     Write-Host "============================================" -ForegroundColor Cyan

@@ -627,9 +627,215 @@ All test automation reports and alerts are sent directly to: **gnpuranik479@gmai
 - Allure Documentation: https://docs.qameta.io/allure/
 - n8n Documentation: https://docs.n8n.io/
 
+
+## Project Context
+This is a Java UI and API automation testing project using Selenium WebDriver (4.25.0), TestNG (7.10.1), and Allure reports (2.24.0). Runs on Java 25+. Current focus: **Test Executor** functionality (test execution & Allure result collection). **Future**: n8n workflow orchestration and Report Analyzer integration (documented above).
+
 ---
 
-**Document Version**: 1.0  
-**Last Updated**: June 12, 2026  
+## 🏗️ Codebase Architecture & Patterns
+
+### **Test Structure**
+```
+src/test/java/
+├── Base/                           # Shared infrastructure
+│   ├── UiBaseClass.java           # Base for UI tests (@BeforeMethod/@AfterMethod driver setup)
+│   ├── DriverFactory.java         # ThreadLocal WebDriver management (Chrome only currently)
+│   ├── ConfigReader.java          # Properties-based configuration (src/test/resources/config.properties)
+│   ├── AllureReportListener.java  # Custom ISuiteListener for auto-report generation + serving
+│   ├── LoginPage.java             # Page Object Model example
+│   ├── InventoryPage.java         # POM for product listing page
+│   └── NavigationMenu.java        # Navigation component POM
+├── UiTests/                        # UI Test Classes
+│   ├── LoginTest.java             # 4 test methods: valid/invalid/empty credentials
+│   ├── NavigationTest.java        # Navigation feature tests
+│   └── AllItemsTest.java          # 28 test methods: product display, cart, sorting, etc.
+└── apiTests/                       # API Test Classes
+    ├── apiBase/
+    │   ├── ApiBaseClass.java      # Base for API tests (@BeforeClass RequestSpec setup)
+    │   └── ApiBaseReqRes.java     # Request/Response assertion utilities
+    ├── apiData/
+    │   └── ApiConfig.java         # API endpoints and constants
+    ├── apiHelper/                 # API helper utilities
+    └── tests/
+        ├── PostsApiTests.java     # JSONPlaceholder API tests
+        └── ReqResAPITests.java    # ReqRes API tests
+```
+
+### **Page Object Model Pattern**
+All page classes located in `Base/` package. Example **LoginPage.java**:
+```java
+public class LoginPage {
+    WebDriver driver;
+    // Locators: prefer id, name, data-testid
+    By usernameField = By.id("user-name");
+    By passwordField = By.id("password");
+    By loginButton = By.id("login-button");
+
+    public LoginPage(WebDriver driver) { this.driver = driver; }
+    public void login(String username, String password) { /* action */ }
+}
+
+// Usage in test:
+LoginPage loginPage = new LoginPage(DriverFactory.getDriver());
+loginPage.login(username, password);
+```
+
+### **DriverFactory Pattern (ThreadLocal)**
+Located in `Base/DriverFactory.java`. Provides thread-safe WebDriver access:
+```java
+// Setup: Called by @BeforeMethod in UiBaseClass
+DriverFactory.initDriver();                  // Creates ChromeDriver instance
+WebDriver driver = DriverFactory.getDriver(); // Thread-safe access
+
+// Teardown: Called by @AfterMethod
+DriverFactory.quitDriver();                 // Closes and removes from ThreadLocal
+```
+**Current Status**: WebDriver Manager auto-downloads Chrome driver. **Multi-browser support** (Firefox, Safari) not yet implemented in DriverFactory.
+
+### **ConfigReader Pattern**
+Located in `Base/ConfigReader.java`. Loads from `src/test/resources/config.properties`. Example usage:
+```java
+ConfigReader.getApplicationUrl()       // https://www.saucedemo.com/
+ConfigReader.getValidUsername()        // standard_user
+ConfigReader.getExplicitWait()        // 10 (seconds)
+ConfigReader.isHeadlessMode()         // false
+```
+New properties added here automatically become retrievable via typed getter methods.
+
+### **AllureReportListener Pattern**
+Located in `Base/AllureReportListener.java`. Implements `ISuiteListener` to auto-generate + auto-serve reports:
+- Registered in all TestNG XML suite files: `<listener class-name="Base.AllureReportListener"/>`
+- On @OnFinish: Runs `allure generate target/allure-results -o target/allure-report --clean`
+- Runs `allure serve target/allure-results` → Opens http://localhost:4040 automatically
+- Cross-platform: Detects OS (Windows vs Unix) and runs appropriate commands
+
+### **API Test Base Class Pattern**
+Located in `apiTests/apiBase/ApiBaseClass.java`. Annotated with `@Listeners(AllureReportListener.class)`:
+```java
+@Epic("API Automation Tests")
+@Feature("API Base Class")
+public class ApiBaseClass {
+    protected RequestSpecification reqSpec;
+    
+    @BeforeClass
+    public void setup() {
+        reqSpec = new RequestSpecBuilder()
+            .setBaseUri(ApiConfig.BASE_URL)
+            .setContentType(ContentType.JSON)
+            .addFilter(new RequestLoggingFilter())
+            .addFilter(new ResponseLoggingFilter())
+            .build();
+    }
+}
+```
+
+---
+
+## Automation Framework Rules
+- Follow the existing Page Object Model, base test, driver factory, utility, listener, and config patterns.
+- Use TestNG annotations consistently: `@BeforeSuite`, `@BeforeClass`, `@BeforeMethod`, `@Test`, `@AfterMethod`, etc.
+- Use Allure annotations where useful: `@Epic`, `@Feature`, `@Story`, `@Severity`, `@Description`, `@Step`.
+- Prefer explicit waits with `WebDriverWait` and `ExpectedConditions`.
+- Do not use `Thread.sleep()` unless there is no better framework-supported wait.
+- Prefer stable locators: `id`, `name`, `data-testid`, accessibility attributes, or robust CSS/XPath.
+- Do not hardcode credentials, URLs, tokens, browser paths, or environment values. Use `ConfigReader` instead.
+- Keep tests independent, repeatable, and CI-friendly.
+- For multi-browser parallel execution: Extend `DriverFactory.initDriver()` to accept browser parameter from TestNG XML parallel execution context.
+
+## Commands
+Use the project's existing commands first. Common commands:
+- Run all tests: `mvn clean test`
+- Run a TestNG suite: `mvn clean test -DsuiteXmlFile=testng-smoke.xml` (smoke, grouped, all-uitests options)
+- Run specific test class: `mvn clean test -Dtest=UiTests.LoginTest`
+- Run specific test method: `mvn clean test -Dtest=UiTests.LoginTest#testValidLogin`
+- Generate Allure report: `mvn allure:report`
+- Serve Allure report locally: `mvn allure:serve` (opens http://localhost:4040)
+- PowerShell menu runner: `.\run-tests.ps1` (interactive suite selection)
+
+---
+
+## 🛠️ Common Extension Tasks
+
+### **Add a New UI Test**
+1. Create test class in `src/test/java/UiTests/MyFeatureTest.java` extending `UiBaseClass`
+2. Add `@Listeners(AllureReportListener.class)`, `@Feature("...")`, `@Story("...")`
+3. Add test methods with `@Test`, `@Severity(...)`, `@Description("...")`
+4. Use Page Objects: `new LoginPage(DriverFactory.getDriver()).login(...);`
+5. Use explicit waits: `WebDriverWait wait = new WebDriverWait(DriverFactory.getDriver(), Duration.ofSeconds(10));`
+6. Example test method:
+```java
+@Test(description = "Verify product filter")
+@Severity(SeverityLevel.HIGH)
+@Description("User can filter products by category")
+public void testProductFilter() {
+    DriverFactory.getDriver().get(ConfigReader.getApplicationUrl());
+    InventoryPage invPage = new InventoryPage(DriverFactory.getDriver());
+    invPage.selectCategory("Electronics");
+    Assert.assertTrue(invPage.isFilterApplied("Electronics"));
+}
+```
+
+### **Add a New Page Object**
+1. Create class in `Base/` package (e.g., `ProductPage.java`)
+2. Define locators as `By` fields: `By filterButton = By.id("filter-btn");`
+3. Define action methods: `public void selectCategory(String name) { ... }`
+4. Define assertion helpers: `public boolean isFilterApplied(String name) { ... }`
+5. Inject WebDriver via constructor: `public ProductPage(WebDriver driver) { this.driver = driver; }`
+
+### **Add a New API Test**
+1. Create test class in `src/test/java/apiTests/tests/MyApiTest.java` extending `ApiBaseClass`
+2. Add `@Listeners(AllureReportListener.class)`, `@Epic("...")`, `@Feature("...")`
+3. Use `reqSpec` from base class to build requests
+4. Example:
+```java
+@Test
+@Story("GET users")
+public void testGetUsers() {
+    RestAssured.given(reqSpec)
+        .when().get("/users")
+        .then()
+        .statusCode(200)
+        .body("size()", greaterThan(0));
+}
+```
+
+### **Update Configuration**
+1. Edit `src/test/resources/config.properties` to add/modify properties
+2. Add typed getter method in `ConfigReader.java` if needed:
+```java
+public static String getMyNewProperty() {
+    return getProperty("my.new.property");
+}
+```
+3. Reference in tests: `String value = ConfigReader.getMyNewProperty();`
+
+### **Add to TestNG Suite**
+1. Edit `testng-smoke.xml` (or other suite) 
+2. Add test class or specific methods:
+```xml
+<classes>
+    <class name="UiTests.MyFeatureTest">
+        <methods>
+            <include name="testMyMethod"/>
+        </methods>
+    </class>
+</classes>
+```
+
+---
+
+## Before Finishing
+- Compile the project: `mvn clean compile`
+- Run the smallest relevant TestNG test via Maven command or script
+- Verify Allure report generation if test reporting is affected
+- Check that test class extends `UiBaseClass` (UI) or `ApiBaseClass` (API) 
+- Verify `@Listeners(AllureReportListener.class)` is present on test class
+- Explain any tests not run and why
+
+---
+
+**Document Version**: 1.1  
+**Last Updated**: July 18, 2026  
 **Maintained By**: QA Automation Team  
-**Next Review**: September 12, 2026
+**Next Review**: September 18, 2026

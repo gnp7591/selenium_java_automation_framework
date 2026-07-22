@@ -11,7 +11,7 @@
 3. Skim: [SAMPLE_RUN_SUMMARY.md](#sample-run-summarymd) (10 min)
 
 ### Want Full Details?
-1. Read: [agents.md](agents.md) (20 min)
+1. Read: [agents.md](AGENTS.md) (20 min)
 2. Read: [WORKFLOW_ORCHESTRATION_GUIDE.md](#workflow-orchestration-guidemd) (15 min)
 3. Reference: [SAMPLE_TEST_REPORT.md](#sample-test-reportmd) (as needed)
 
@@ -256,18 +256,18 @@
 - Start: [QUICK_REFERENCE.md](#quick-referencmd)
 - Details: [WORKFLOW_ORCHESTRATION_GUIDE.md](#workflow-orchestration-guidemd)
 - Architecture: [VISUAL_SUMMARY.md](#visual-summarymd)
-- Reference: [agents.md](agents.md) (Workflow 1 section)
+- Reference: [agents.md](AGENTS.md) (Workflow 1 section)
 
 ### Understanding Report Generation
 - Start: [SAMPLE_TEST_REPORT.md](#sample-test-reportmd)
 - Email: [SAMPLE_EMAIL_TEMPLATE.html](#sample-email-templatehtml)
 - Details: [WORKFLOW_ORCHESTRATION_GUIDE.md](#workflow-orchestration-guidemd)
-- Reference: [agents.md](agents.md) (Report Analyzer section)
+- Reference: [agents.md](AGENTS.md) (Report Analyzer section)
 
 ### Understanding Workflow Orchestration
 - Start: [VISUAL_SUMMARY.md](#visual-summarymd)
 - Details: [WORKFLOW_ORCHESTRATION_GUIDE.md](#workflow-orchestration-guidemd)
-- n8n Config: [agents.md](agents.md) (Workflow 2 & 3 sections)
+- n8n Config: [agents.md](AGENTS.md) (Workflow 2 & 3 sections)
 
 ### Understanding Issues & Fixes
 - Issues: [ISSUES_OBSERVED.md](#issues-observedmd)
@@ -280,7 +280,7 @@
 - Manual Runs: [QUICK_REFERENCE.md](#quick-referencmd)
 
 ### Implementation & Setup
-- Complete Framework: [agents.md](agents.md)
+- Complete Framework: [agents.md](AGENTS.md)
 - Execution Details: [WORKFLOW_ORCHESTRATION_GUIDE.md](#workflow-orchestration-guidemd)
 - Issues to Fix: [ISSUES_OBSERVED.md](#issues-observedmd)
 

@@ -2,6 +2,12 @@
 REM TestNG Suite Runner - Windows Batch Script
 REM This script makes it easier to run different test suites without worrying about PowerShell syntax
 
+set "PROJECT_JDK=%USERPROFILE%\.jdks\openjdk-26.0.1"
+if exist "%PROJECT_JDK%\bin\java.exe" (
+    set "JAVA_HOME=%PROJECT_JDK%"
+    set "PATH=%PROJECT_JDK%\bin;%PATH%"
+)
+
 REM Check if Maven is installed
 where mvn >nul 2>nul
 if errorlevel 1 (
