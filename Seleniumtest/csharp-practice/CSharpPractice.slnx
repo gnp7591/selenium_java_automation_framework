@@ -1,0 +1,4 @@
+<Solution>
+  <Project Path="CSharpPractice.Core/CSharpPractice.Core.csproj" />
+  <Project Path="CSharpPractice.Tests/CSharpPractice.Tests.csproj" />
+</Solution>

@@ -1,0 +1,13 @@
+C:\Users\gnpur\git\gnp_javatst\Seleniumtest\csharp-practice\CSharpPractice.Core\bin\Debug\net10.0\CSharpPractice.Core.deps.json
+C:\Users\gnpur\git\gnp_javatst\Seleniumtest\csharp-practice\CSharpPractice.Core\bin\Debug\net10.0\CSharpPractice.Core.dll
+C:\Users\gnpur\git\gnp_javatst\Seleniumtest\csharp-practice\CSharpPractice.Core\bin\Debug\net10.0\CSharpPractice.Core.pdb
+C:\Users\gnpur\git\gnp_javatst\Seleniumtest\csharp-practice\CSharpPractice.Core\obj\Debug\net10.0\CSharpPractice.Core.csproj.AssemblyReference.cache
+C:\Users\gnpur\git\gnp_javatst\Seleniumtest\csharp-practice\CSharpPractice.Core\obj\Debug\net10.0\CSharpPractice.Core.GeneratedMSBuildEditorConfig.editorconfig
+C:\Users\gnpur\git\gnp_javatst\Seleniumtest\csharp-practice\CSharpPractice.Core\obj\Debug\net10.0\CSharpPractice.Core.AssemblyInfoInputs.cache
+C:\Users\gnpur\git\gnp_javatst\Seleniumtest\csharp-practice\CSharpPractice.Core\obj\Debug\net10.0\CSharpPractice.Core.AssemblyInfo.cs
+C:\Users\gnpur\git\gnp_javatst\Seleniumtest\csharp-practice\CSharpPractice.Core\obj\Debug\net10.0\CSharpPractice.Core.csproj.CoreCompileInputs.cache
+C:\Users\gnpur\git\gnp_javatst\Seleniumtest\csharp-practice\CSharpPractice.Core\obj\Debug\net10.0\CSharpPractice.Core.sourcelink.json
+C:\Users\gnpur\git\gnp_javatst\Seleniumtest\csharp-practice\CSharpPractice.Core\obj\Debug\net10.0\CSharpPractice.Core.dll
+C:\Users\gnpur\git\gnp_javatst\Seleniumtest\csharp-practice\CSharpPractice.Core\obj\Debug\net10.0\refint\CSharpPractice.Core.dll
+C:\Users\gnpur\git\gnp_javatst\Seleniumtest\csharp-practice\CSharpPractice.Core\obj\Debug\net10.0\CSharpPractice.Core.pdb
+C:\Users\gnpur\git\gnp_javatst\Seleniumtest\csharp-practice\CSharpPractice.Core\obj\Debug\net10.0\ref\CSharpPractice.Core.dll

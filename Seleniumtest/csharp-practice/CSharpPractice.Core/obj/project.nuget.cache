@@ -1,0 +1,11 @@
+{
+  "version": 2,
+  "dgSpecHash": "uxpRxEdNrp4=",
+  "success": true,
+  "projectFilePath": "C:\\Users\\gnpur\\git\\gnp_javatst\\Seleniumtest\\csharp-practice\\CSharpPractice.Core\\CSharpPractice.Core.csproj",
+  "expectedPackageFiles": [
+    "C:\\Users\\gnpur\\.nuget\\packages\\selenium.support\\4.52.0\\selenium.support.4.52.0.nupkg.sha512",
+    "C:\\Users\\gnpur\\.nuget\\packages\\selenium.webdriver\\4.52.0\\selenium.webdriver.4.52.0.nupkg.sha512"
+  ],
+  "logs": []
+}
